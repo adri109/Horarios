@@ -325,14 +325,12 @@ const handleLogin = async () => {
   loading.value = true;
   error.value = '';
   try {
-    console.log('📤 Intentando login con:', { email: email.value });
 
     const res = await loginRequest({
       email: email.value,
       password: password.value,
     });
 
-    console.log('✅ Login exitoso:', res.data);
 
     // Preparar datos del usuario con el slug y nombre del salón
     const userData = {

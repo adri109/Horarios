@@ -72,7 +72,6 @@ const dailyProgress = computed(() => {
 
 // Listener para actualizar stats cuando haya cambios
 const handleDataUpdate = (data) => {
-  console.log('🔄 Actualizando estadísticas...', data);
   fetchStats();
 };
 

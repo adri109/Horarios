@@ -146,27 +146,29 @@ npm run serve
 Horarios/
 ├── src/                      # Backend (Node.js + TypeScript)
 │   ├── controllers/          # Lógica de negocio
-│   ├── routes/               # Definición de rutas de la API
+│   ├── routes/               # Rutas de la API
 │   ├── middleware/           # Autenticación y permisos
-│   ├── services/             # Servicios (correo, notificaciones)
-│   └── index.ts              # Punto de entrada del servidor
+│   ├── services/             # Correo y notificaciones
+│   ├── validators/           # Esquemas de entrada
+│   ├── utils/
+│   └── index.ts
 ├── prisma/
-│   ├── schema.prisma         # Modelo de datos
-│   └── migrations/           # Historial de migraciones
+│   ├── schema.prisma
+│   └── migrations/
 ├── frontend/                 # Frontend (Vue.js 3)
-│   ├── src/
-│   │   ├── views/            # Páginas principales
-│   │   ├── components/       # Componentes compartidos
-│   │   ├── router/           # Configuración de rutas
-│   │   └── assets/           # Estilos y recursos
-│   └── public/               # Archivos estáticos
-├── tests/                    # Pruebas
-├── .env.example              # Plantilla de variables de entorno
-├── package.json              # Dependencias del backend
+│   └── src/
+│       ├── views/
+│       ├── components/
+│       ├── composables/
+│       ├── router/
+│       └── assets/
+├── tests/
+├── docs/
+├── scripts/
+├── .env.example
+├── package.json
 └── README.md
 ```
-
-> Ajusta este árbol a la estructura real si alguna carpeta difiere (por ejemplo, la ubicación de `components/` dentro de `frontend/src/`).
 
 ## Primer uso
 

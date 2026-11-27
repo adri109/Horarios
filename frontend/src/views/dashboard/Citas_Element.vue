@@ -648,7 +648,6 @@ const fetchCitas = async () => {
     const res = await fetchAppointmentsRequest();
     
     citas.value = res.data;
-    console.log('✅ Citas cargadas:', res.data.length);
   } catch (error) {
     console.error('❌ Error cargando citas:', error);
   } finally {
@@ -667,7 +666,6 @@ const updateStatus = async (citaId, newStatus) => {
       cita.status = newStatus;
     }
     
-    console.log('✅ Estado actualizado');
   } catch (error) {
     console.error('❌ Error actualizando estado:', error);
   }
@@ -738,7 +736,6 @@ const getStatusText = (status) => {
 
 // Listener para actualizar citas en tiempo real
 const handleAppointmentUpdate = (data) => {
-  console.log('📅 Actualizando lista de citas...', data);
   fetchCitas();
 };
 

@@ -23,7 +23,6 @@ interface AppointmentEmailData {
  */
 export async function sendAppointmentConfirmationEmail(data: AppointmentEmailData): Promise<boolean> {
   if (!data.clientEmail) {
-    console.log('⚠️ No se proporcionó email, no se enviará notificación por correo');
     return false;
   }
 
@@ -160,14 +159,13 @@ export async function sendAppointmentConfirmationEmail(data: AppointmentEmailDat
       </html>
     `;
 
-    const info = await transporter.sendMail({
+    await transporter.sendMail({
       from: `"${data.salonName}" <${process.env.SMTP_USER || 'noreply@beautysalon.com'}>`,
       to: data.clientEmail,
       subject: `✅ Cita Confirmada - ${data.salonName}`,
       html: emailContent,
     });
 
-    console.log('✅ Email enviado:', info.messageId);
     return true;
   } catch (error) {
     console.error('❌ Error enviando email:', error);
@@ -180,7 +178,6 @@ export async function sendAppointmentConfirmationEmail(data: AppointmentEmailDat
  */
 export async function sendAppointmentConfirmationWhatsApp(data: AppointmentEmailData): Promise<boolean> {
   if (!data.clientPhone) {
-    console.log('⚠️ No se proporcionó teléfono, no se enviará notificación por WhatsApp');
     return false;
   }
 
@@ -188,7 +185,6 @@ export async function sendAppointmentConfirmationWhatsApp(data: AppointmentEmail
   const whatsappPhoneId = process.env.WHATSAPP_PHONE_ID;
 
   if (!whatsappToken || !whatsappPhoneId) {
-    console.log('⚠️ WhatsApp no configurado (falta WHATSAPP_TOKEN o WHATSAPP_PHONE_ID)');
     return false;
   }
 
@@ -211,7 +207,7 @@ ${data.salonAddress ? `📍 *Dirección:* ${data.salonAddress}\n` : ''}${data.sa
 _Por favor, llega 5 minutos antes de tu cita._
 
 ¡Gracias por tu reserva! 🙌`;
-    const response = await axios.post(
+    await axios.post(
       `https://graph.facebook.com/v21.0/${whatsappPhoneId}/messages`,
       {
         messaging_product: 'whatsapp',
@@ -230,7 +226,6 @@ _Por favor, llega 5 minutos antes de tu cita._
       }
     );
 
-    console.log('✅ WhatsApp enviado correctamente:', response.data.messages[0].id);
     return true;
   } catch (error: any) {
     console.error('❌ Error enviando WhatsApp:', error.response?.data || error.message);
@@ -345,7 +340,6 @@ export async function sendWhatsApp(phone: string, message: string): Promise<bool
   const WHATSAPP_PHONE_ID = process.env.WHATSAPP_PHONE_ID;
 
   if (!WHATSAPP_TOKEN || !WHATSAPP_PHONE_ID) {
-    console.log('⚠️ Credenciales de WhatsApp no configuradas');
     return false;
   }
 

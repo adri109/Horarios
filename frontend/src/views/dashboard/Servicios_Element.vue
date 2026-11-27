@@ -185,10 +185,8 @@ const loading = ref(true);
 const fetchServices = async () => {
   loading.value = true;
   try {
-    console.log('📤 Cargando servicios...');
     const res = await fetchServicesRequest();
     
-    console.log('✅ Servicios cargados:', res.data);
     services.value = res.data || [];
   } catch (error) {
     console.error('❌ Error cargando servicios:', error);
@@ -219,19 +217,15 @@ const saveService = async () => {
     let res;
     if (editingService.value) {
       // Actualizar
-      console.log('📤 Actualizando servicio:', editingService.value.id);
       res = await updateServiceRequest(editingService.value.id, newService.value);
       const index = services.value.findIndex(
         (s) => s.id === editingService.value.id
       );
       if (index !== -1) services.value[index] = res.data;
-      console.log('✅ Servicio actualizado');
     } else {
       // Crear
-      console.log('📤 Creando servicio nuevo');
       res = await createServiceRequest({ ...newService.value });
       services.value.push(res.data);
-      console.log('✅ Servicio creado');
     }
     closeModal();
   } catch (error) {
@@ -254,10 +248,8 @@ const deleteService = async (id) => {
   const confirmed = await confirmDialog('¿Estás seguro de eliminar este servicio?', 'Eliminar servicio');
   if (!confirmed) return;
   try {
-    console.log('📤 Eliminando servicio:', id);
     await deleteServiceRequest(id);
     services.value = services.value.filter((s) => s.id !== id);
-    console.log('✅ Servicio eliminado');
   } catch (error) {
     console.error('❌ Error eliminando servicio:', error);
     if (error.response) {

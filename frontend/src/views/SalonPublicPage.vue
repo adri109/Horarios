@@ -759,7 +759,6 @@ const checkAuthentication = () => {
       clientEmail.value = user.email || '';
       clientPhone.value = user.phone || '';
       
-      console.log('Usuario autenticado detectado:', user.email);
     } catch (e) {
       console.error('Error parseando usuario:', e);
     }
@@ -829,7 +828,6 @@ async function confirmAppointment() {
 
   savingAppointment.value = true;
   try {
-    console.log('Creando cita...');
     const [hour, minute] = selectedSlot.value.split(':');
     const startDateTime = new Date(selectedDate.value);
     startDateTime.setHours(parseInt(hour), parseInt(minute), 0, 0);
@@ -843,7 +841,6 @@ async function confirmAppointment() {
       isStaffBooking: isAuthenticated.value, // Flag para indicar que es un trabajador
     });
 
-    console.log('Cita creada:', response.data);
     appointmentSuccess.value = true;
     
     // Limpiar formulario
@@ -873,9 +870,7 @@ async function confirmAppointment() {
 const fetchSalon = async () => {
   loading.value = true;
   try {
-    console.log('Cargando salón público con slug:', slug);
     const { data } = await axios.get(`/public/${slug}`);
-    console.log('Datos del salón recibidos:', data);
     salon.value = data.salon || data;
     services.value = data.services || [];
     
@@ -890,17 +885,8 @@ const fetchSalon = async () => {
     
     // Verificar si el usuario autenticado es el admin del salón
     const user = authenticatedUser.value;
-    if (user && salon.value) {
-      console.log('👤 Usuario:', user);
-      console.log('🏢 Salón adminId:', salon.value.adminId);
-      
-      // Comparar el ID del usuario con el adminId del salón
-      if (user.id === salon.value.adminId) {
-        isAdmin.value = true;
-        console.log('Usuario es admin del salón');
-      } else {
-        console.log('Usuario NO es admin del salón');
-      }
+    if (user && salon.value && user.id === salon.value.adminId) {
+      isAdmin.value = true;
     }
   } catch (err) {
     console.error('Error cargando el salón:', err);
@@ -1057,7 +1043,6 @@ watch(selectedDate, async (newDate) => {
 
   loadingSlots.value = true;
   try {
-    console.log('📅 Cargando slots para fecha:', newDate, 'y servicio:', selectedService.value.name);
     const { data } = await axios.get(`/public/${slug}/slots`, {
       params: { 
         date: newDate,
@@ -1065,7 +1050,6 @@ watch(selectedDate, async (newDate) => {
         duration: selectedService.value.duration,
       },
     });
-    console.log('Slots cargados:', data);
     displaySlots.value = data.availableSlots || [];
     allSlots.value = data.allSlots || [];
     scheduleData.value = data.schedules || null;

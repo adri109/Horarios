@@ -16,14 +16,6 @@ export function useSocket() {
       },
     });
 
-    socketInstance.on('connect', () => {
-      console.log('🔌 WebSocket conectado');
-    });
-
-    socketInstance.on('disconnect', () => {
-      console.log('🔌 WebSocket desconectado');
-    });
-
     socketInstance.on('connect_error', (error) => {
       console.error('❌ Error de autenticación WebSocket:', error.message);
     });

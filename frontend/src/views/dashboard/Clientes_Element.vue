@@ -75,10 +75,8 @@ const fetchClients = async () => {
       return;
     }
     
-    console.log('📤 Solicitando clientes...');
     const response = await axios.get('/clients');
 
-    console.log('✅ Clientes recibidos:', response.data);
     clients.value = response.data;
   } catch (error) {
     console.error('❌ Error cargando clientes:', error);

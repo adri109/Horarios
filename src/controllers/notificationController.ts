@@ -123,8 +123,7 @@ export const createNotification = async (
     
     // Emitir evento WebSocket al usuario específico
     io.to(`user_${userId}`).emit('new-notification', notification);
-    console.log(`📡 Notificación emitida via WebSocket a user_${userId}`);
-    
+
     return notification;
   } catch (error) {
     console.error('❌ Error creando notificación:', error);

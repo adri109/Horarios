@@ -24,8 +24,6 @@ const user = JSON.parse(localStorage.getItem('user'));
 const salonSlug = user?.salonSlug || null;
 const salonName = user?.salonName || user?.salon?.name || 'Mi Salón';
 
-console.log(user.name);
-
 // Dropdown de notificaciones
 const isNotificationOpen = ref(false);
 const notificationButton = ref(null);
@@ -152,7 +150,6 @@ const logout = () => {
 
 // Listener para nuevas notificaciones
 const handleNewNotification = (notification) => {
-  console.log('📬 Nueva notificación recibida:', notification);
   notifications.value.unshift(notification);
 };
 

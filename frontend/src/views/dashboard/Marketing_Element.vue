@@ -145,7 +145,6 @@ const sendCampaign = async () => {
     );
     
     const results = response.data.results;
-    console.log(`✅ Campaña enviada! Total: ${results.total}, Exitosos: ${results.success}, Fallidos: ${results.failed}`);
     
     // Reset form
     campaignData.value = {

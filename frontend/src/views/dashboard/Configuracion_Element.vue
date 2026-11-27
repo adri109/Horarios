@@ -383,7 +383,6 @@ const applyQuickSchedule = async () => {
         }
       }
       
-      console.log(`Creando ${uniqueShifts.length} turnos para día ${dayOfWeek}:`, uniqueShifts);
       
       // Crear cada turno único
       for (const shift of uniqueShifts) {
@@ -400,7 +399,6 @@ const applyQuickSchedule = async () => {
     // Recargar configuración para asegurar consistencia
     await fetchConfig();
     
-    console.log('Horarios aplicados masivamente (solapamientos combinados)');
     showToast('Horarios aplicados correctamente', 'success');
   } catch (error) {
     console.error('Error aplicando horarios:', error);
@@ -424,7 +422,6 @@ const fetchConfig = async () => {
     loading.value = true;
     const response = await axios.get('/config');
     
-    console.log('Configuración recibida:', response.data);
     
     if (response.data.config) {
       config.value = response.data.config;
@@ -467,7 +464,6 @@ const saveSalonInfo = async () => {
     });
     
     showToast('Información del salón guardada correctamente', 'success');
-    console.log('Info guardada:', response.data);
     
   } catch (error) {
     console.error('Error guardando información:', error);
@@ -483,7 +479,6 @@ const saveConfig = async () => {
     saving.value = true;
     await axios.put('/config', config.value);
     
-    console.log('Configuración guardada');
   } catch (error) {
     console.error('Error guardando configuración:', error);
   } finally {
@@ -547,7 +542,6 @@ const addScheduleSlot = async (dayOfWeek) => {
     });
     
     schedules.value.push(response.data);
-    console.log('Horario añadido');
   } catch (error) {
     console.error('Error añadiendo horario:', error);
     if (error.response?.data?.error) {
@@ -565,7 +559,6 @@ const updateScheduleSlot = async (schedule) => {
       isClosed: schedule.isClosed
     });
     
-    console.log('Horario actualizado');
   } catch (error) {
     console.error('Error actualizando horario:', error);
   }
@@ -580,7 +573,6 @@ const deleteScheduleSlot = async (scheduleId) => {
     await axios.delete(`/config/schedules/${scheduleId}`);
     
     schedules.value = schedules.value.filter(s => s.id !== scheduleId);
-    console.log('Horario eliminado');
   } catch (error) {
     console.error('Error eliminando horario:', error);
   }
@@ -607,7 +599,6 @@ const toggleDayClosed = async (dayOfWeek) => {
       schedules.value.push(response.data);
     }
     
-    console.log('Estado actualizado');
   } catch (error) {
     console.error('Error actualizando estado:', error);
   }
@@ -636,7 +627,6 @@ const createBlock = async () => {
     
     blocks.value.push(response.data);
     showBlockModal.value = false;
-    console.log('Bloqueo creado');
   } catch (error) {
     console.error('Error creando bloqueo:', error);
   }
@@ -651,7 +641,6 @@ const deleteBlock = async (blockId) => {
     await axios.delete(`/config/blocks/${blockId}`);
     
     blocks.value = blocks.value.filter(b => b.id !== blockId);
-    console.log('Bloqueo eliminado');
   } catch (error) {
     console.error('Error eliminando bloqueo:', error);
   }

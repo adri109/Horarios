@@ -87,16 +87,11 @@ export const getSalonSlots = async (req: Request, res: Response) => {
     const dateObj = new Date(date + 'T00:00:00');
     const dayOfWeek = dateObj.getDay();
 
-    console.log(`📅 Fecha solicitada: ${date}, día de semana: ${dayOfWeek}`);
-
     // Buscar horarios configurados para este día
     const daySchedules = salon.schedules?.filter(s => s.dayOfWeek === dayOfWeek) || [];
 
-    console.log(`🕐 Horarios encontrados para el día: ${daySchedules.length}`);
-
     // Si el día está marcado como cerrado, no hay slots
     if (daySchedules.length > 0 && daySchedules[0].isClosed) {
-      console.log(`🚫 Día marcado como cerrado`);
       return res.json({ 
         availableSlots: [],
         message: 'El salón está cerrado este día',
@@ -105,7 +100,6 @@ export const getSalonSlots = async (req: Request, res: Response) => {
 
     // Si no hay horarios configurados, retornar vacío
     if (daySchedules.length === 0) {
-      console.log(`⚠️ No hay horarios configurados para este día`);
       return res.json({ 
         availableSlots: [],
         message: 'No hay horarios configurados para este día',
@@ -121,8 +115,6 @@ export const getSalonSlots = async (req: Request, res: Response) => {
         end: closeHour * 60 + closeMinute,
       };
     });
-
-    console.log(`⏰ Intervalos de tiempo configurados:`, timeIntervals);
 
     // Consultar citas existentes para esa fecha con información del servicio
     const appointments = await prisma.appointment.findMany({
@@ -146,15 +138,11 @@ export const getSalonSlots = async (req: Request, res: Response) => {
       },
     });
 
-    console.log(`📅 Calculando slots para ${date}, servicio de ${serviceDuration} min`);
-    console.log(`📋 Citas existentes: ${appointments.length}`);
-
     // Crear array de intervalos ocupados [inicio, fin] en minutos desde medianoche
     const occupiedIntervals: Array<{ start: number; end: number }> = appointments.map(apt => {
       const start = new Date(apt.startTime);
       const startMinutes = start.getHours() * 60 + start.getMinutes();
       const endMinutes = startMinutes + apt.service.duration;
-      console.log(`  - Cita: ${apt.service.name} de ${startMinutes} a ${endMinutes} (${apt.service.duration} min)`);
       return { start: startMinutes, end: endMinutes };
     });
 
@@ -162,8 +150,6 @@ export const getSalonSlots = async (req: Request, res: Response) => {
     const now = new Date();
     const isToday = dateObj.toDateString() === now.toDateString();
     const currentMinutes = isToday ? (now.getHours() * 60 + now.getMinutes()) : -1;
-
-    console.log(`🕐 Hora actual: ${now.getHours()}:${now.getMinutes()}, isToday: ${isToday}`);
 
     // Función para verificar si un slot está disponible y ocupado
     const checkSlotStatus = (slotStartMinutes: number): { available: boolean; occupied: boolean; passed: boolean } => {
@@ -221,8 +207,6 @@ export const getSalonSlots = async (req: Request, res: Response) => {
     }
 
     const availableSlots = allSlots.filter(s => s.available).map(s => s.time);
-    const passedSlots = allSlots.filter(s => s.passed).length;
-    console.log(`✅ Slots totales: ${allSlots.length}, Disponibles: ${availableSlots.length}, Pasados: ${passedSlots}`);
 
     res.json({ 
       availableSlots, // Mantener retrocompatibilidad
@@ -281,7 +265,6 @@ export const createPublicAppointment = async (req: Request, res: Response) => {
     const end = new Date(start.getTime() + service.duration * 60000);
 
     logger.debug({ serviceId: service.id }, 'Creando cita pública');
-    console.log(`🕐 Horario: ${start.toISOString()} - ${end.toISOString()}`);
 
     // 4. Verificar que no hay conflictos (opcional pero recomendado)
     const conflictingAppointments = await prisma.appointment.findMany({
@@ -361,8 +344,6 @@ export const createPublicAppointment = async (req: Request, res: Response) => {
       },
     });
 
-    console.log(`✅ Cita creada exitosamente (ID: ${appointment.id})`);
-
     // Solo enviar notificaciones si NO es una reserva de trabajador
     if (!isStaffBooking) {
       // Crear notificación en el sistema para el admin
@@ -403,14 +384,9 @@ export const createPublicAppointment = async (req: Request, res: Response) => {
 
       // Enviar notificaciones de forma asíncrona (no bloquea la respuesta)
       sendAppointmentNotifications(notificationData)
-        .then(result => {
-          console.log(`📧 Notificaciones enviadas - Email: ${result.emailSent ? '✅' : '❌'}, SMS: ${result.smsSent ? '✅' : '❌'}`);
-        })
         .catch(err => {
-          console.error('❌ Error enviando notificaciones:', err);
+          console.error('Error enviando notificaciones:', err);
         });
-    } else {
-      console.log(`🔕 Reserva de trabajador - Sin notificaciones`);
     }
 
     res.status(201).json({

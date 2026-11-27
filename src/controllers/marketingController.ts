@@ -15,10 +15,6 @@ export const sendCampaign = async (req: Request, res: Response) => {
   const userId = (req as any).userId;
   const { channel, subject, message, sendToAll, selectedClients }: CampaignRequest = req.body;
 
-  console.log('📧 Iniciando campaña de marketing');
-  console.log('Canal:', channel);
-  console.log('Enviar a todos:', sendToAll);
-
   try {
     // 1. Obtener el salón del usuario
     const user = await prisma.user.findUnique({
@@ -56,8 +52,6 @@ export const sendCampaign = async (req: Request, res: Response) => {
     if (clients.length === 0) {
       return res.status(400).json({ error: 'No hay clientes para enviar la campaña' });
     }
-
-    console.log(`📨 Enviando campaña a ${clients.length} cliente(s)`);
 
     // 3. Personalizar y enviar mensajes
     const results = {
@@ -114,8 +108,6 @@ export const sendCampaign = async (req: Request, res: Response) => {
         results.errors.push(`Error con ${client.name}: ${error}`);
       }
     }
-
-    console.log(`✅ Campaña completada: ${results.success} exitosos, ${results.failed} fallidos`);
 
     res.json({
       message: 'Campaña enviada',
